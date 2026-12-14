@@ -1,0 +1,25 @@
+{
+  "name": "virtue-tap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Virtue Tap - NFC digital business card system (prototype)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node scripts/bootstrap.js && node server.js",
+    "dev": "node scripts/bootstrap.js && node server.js",
+    "seed": "node scripts/seed.js",
+    "bootstrap": "node scripts/bootstrap.js",
+    "test:e2e": "node scripts/e2e.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "puppeteer-core": "^23.11.1",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

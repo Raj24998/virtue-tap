@@ -1,0 +1,29 @@
+# Render blueprint: New > Blueprint, point it at this repo.
+# Free Postgres expires 30 days after creation; swap DATABASE_URL for a Neon
+# free database when you want one that does not expire.
+services:
+  - type: web
+    name: virtue-tap
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BASE_URL
+        value: https://virtue-tap.onrender.com   # change to your service's URL
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: virtue-tap-db
+          property: connectionString
+databases:
+  - name: virtue-tap-db
+    plan: free
+    databaseName: virtue_tap
+    user: virtue_tap
